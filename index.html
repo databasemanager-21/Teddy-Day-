@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Teddy Day Swati 🧸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:radial-gradient(circle at top,#ff8fab,#e75480,#8b1d3d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.hearts span{
+    position:absolute;
+    bottom:-20px;
+    color:#ffd1dc;
+    font-size:18px;
+    animation:floatUp 7s linear infinite;
+    opacity:.8;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(1);opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,.95);
+    padding:45px 48px;
+    border-radius:26px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+    animation:fadeIn 1.4s ease;
+    z-index:2;
+    max-width:440px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+    margin:0;
+    font-size:32px;
+    color:#333;
+}
+
+h2{
+    margin:8px 0 18px;
+    font-weight:500;
+    color:#b9375e;
+}
+
+.scene{
+    font-size:82px;
+    margin:20px 0;
+}
+
+.boy{
+    display:inline-block;
+    animation:move 2s infinite alternate;
+}
+
+@keyframes move{
+    from{transform:translateX(-12px);}
+    to{transform:translateX(12px);}
+}
+
+.teddy{
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+p{
+    font-size:17px;
+    line-height:1.7;
+    color:#555;
+}
+
+.btn{
+    margin-top:22px;
+    padding:12px 30px;
+    background:linear-gradient(135deg,#ff758f,#ff4d6d);
+    border:none;
+    border-radius:30px;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 8px 22px rgba(255,77,109,.6);
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="Song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts -->
+<div class="hearts">
+    <span style="left:10%;animation-delay:0s">❤️</span>
+    <span style="left:25%;animation-delay:1s">💖</span>
+    <span style="left:40%;animation-delay:2s">💕</span>
+    <span style="left:60%;animation-delay:1.5s">❤️</span>
+    <span style="left:75%;animation-delay:2.5s">💗</span>
+    <span style="left:90%;animation-delay:.5s">💞</span>
+</div>
+
+<div class="card">
+    <h1>Happy Teddy Day 🧸</h1>
+    <h2>Swati ❤️</h2>
+
+    <div class="scene">
+        <span class="boy">👦</span>
+        <span class="teddy">🧸</span>
+        <span class="girl">👧</span>
+    </div>
+
+    <p>
+        This teddy is small,  
+        but it carries warmth, care  
+        and a quiet promise 🤍<br><br>
+        No matter where life takes us,  
+        your best friend is always here.
+    </p>
+
+    <button class="btn" onclick="startLove()">Tap to feel the hug 🤍</button>
+
+    <p id="wish" class="hidden">
+        I miss you, Swati 🧸❤️
+    </p>
+</div>
+
+<script>
+function startLove(){
+    document.getElementById("bgMusic").play();
+    document.getElementById("wish").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
